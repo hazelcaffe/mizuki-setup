@@ -1,0 +1,12 @@
+*.jsonl
+*.claimed
+attachments/
+__pycache__/
+*.pyc
+.env
+*token*
+config.json
+rules.json
+identity.json
+own_messages.json
+.DS_Store

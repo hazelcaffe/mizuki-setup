@@ -1,0 +1,1 @@
+{"authorized_users":{"{{FRIEND_DISCORD_ID}}":"friend","{{OWNER_DISCORD_ID}}":"{{OWNER_NAME}}"},"channels":{"{{GROUP_DM_CHANNEL_ID}}":{"accept_all":true,"reply_mode":"ping_or_reply"}}}

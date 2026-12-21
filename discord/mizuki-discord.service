@@ -1,0 +1,12 @@
+[Unit]
+Description=Mizuki Discord listener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/mizuki-discord/venv/bin/python /opt/mizuki-discord/listener.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
