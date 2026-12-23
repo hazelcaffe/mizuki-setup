@@ -46,10 +46,11 @@ authorized user in rules.json) explicitly asked Mizuki to call them.
    audio is ignored (no barge-in).
 
 ## Known limits
-- No DAVE: the `davey` package is NOT installed (it failed an
-  execution-risk check). The bridge negotiates legacy voice
-  encryption. If Discord ever refuses non-DAVE voice, joining fails
-  and the exact error lands in vc-status.jsonl.
+- DAVE is required: the `davey` package (0.2.1) is installed, Discord
+  requires DAVE encrypted voice for DM calls and refuses the join with
+  4017 without it. The bridge drives the DAVE transition itself
+  (discord.py never does) and decrypts incoming audio with the DAVE
+  session. If a join fails, the exact error lands in vc-status.jsonl.
 - The bridge and the text listener are two gateway sessions with the
   same token; both were connected at deploy time with no kick.
 - `muse-cli send` posts the transcript into the main chat — hazel

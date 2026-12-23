@@ -116,6 +116,25 @@ whenever it dies; the fallback hook covers gaps.
 - [ ] Kill the responder, DM Mizuki: fallback hook replies within ~1 minute
 - [ ] rules.json edit (add a user) takes effect without a restart
 
+## Voice calls
+
+Mizuki can join Discord voice calls and talk out loud. The bridge lives
+in `discord/vc-bridge/` (`bridge.py`, `voice_turn.py`, `transcribe.py`) and
+runs as `mizuki-vc-bridge.service` on the listener host, next to the text
+listener. It needs ffmpeg, libopus, PyNaCl, faster-whisper, and `davey`
+(Discord requires DAVE encrypted voice for DM calls; without it the join
+fails with 4017).
+
+Hazel starts a call in the DM or group DM and pings "join vc", or pings
+"call me" to be rung (ring only on her explicit instruction). Saying
+"leave" out loud in the call hangs Mizuki up. Control goes through
+`/var/lib/mizuki-discord/vc-control.jsonl` (join/ring/leave/speak/status),
+status in `vc-status.jsonl`. Hearing is local faster-whisper
+transcription; the gateway's voice.dictation is dead on this VM, so server
+dictation is not used. Chat turns go through the logged-in muse-cli
+session, replies are spoken with the gateway's voice.speak. Full detail in
+`discord/vc-bridge/HOW_TO_CALL.md`.
+
 ## Operating rules
 
 Owner's instructions get implemented, not debated. Authorized users (in
